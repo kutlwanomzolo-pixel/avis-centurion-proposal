@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d71920">
+  <meta name="description" content="Creator strategy and execution proposal for the Avis Centurion Megastore, presented by Tru Blaq.">
+  <title>Avis Centurion Megastore | Creator Strategy by Tru Blaq</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --red: #d71920;
+      --red-bright: #ff2a2f;
+      --ink: #090909;
+      --charcoal: #141414;
+      --graphite: #222;
+      --warm: #f4f1ec;
+      --paper: #fbfaf7;
+      --white: #fff;
+      --muted: #9b9b9b;
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 24px 80px rgba(0,0,0,.18);
+      --radius: 24px;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--white);
+      font-family: "DM Sans", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--red); color: white; }
+
+    .progress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 0; z-index: 1200; background: var(--red-bright); }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+    .display { margin: 0; font-family: "Manrope", Arial, sans-serif; font-size: clamp(3rem, 7vw, 7.7rem); line-height: .91; letter-spacing: -.065em; font-weight: 800; }
+    .heading { margin: 0; font-family: "Manrope", Arial, sans-serif; font-size: clamp(2.35rem, 5vw, 5.1rem); line-height: .98; letter-spacing: -.055em; font-weight: 700; }
+    .subheading { margin: 0; font-family: "Manrope", Arial, sans-serif; font-size: clamp(1.45rem, 2.5vw, 2.35rem); line-height: 1.1; letter-spacing: -.035em; }
+    .lead { max-width: 760px; margin: 28px 0 0; font-size: clamp(1.08rem, 1.55vw, 1.34rem); line-height: 1.65; color: #c9c9c9; }
+    .red { color: var(--red-bright); }
+    .section { position: relative; padding: clamp(90px, 12vw, 170px) 0; }
+    .section-light { background: var(--warm); color: var(--ink); }
+    .section-light .lead { color: #555; }
+    .section-red { background: var(--red); }
+    .rule { height: 1px; background: currentColor; opacity: .16; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 900; border-bottom: 1px solid transparent; transition: .35s ease; }
+    nav.scrolled { background: rgba(9,9,9,.88); backdrop-filter: blur(20px); border-color: var(--line); }
+    .nav-inner { height: 78px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.04em; }
+    .logo-mark { position: relative; width: 54px; height: 22px; background: var(--red); transform: skewX(-22deg); overflow: hidden; }
+    .logo-mark::after { content: "AVIS"; position: absolute; inset: 2px 4px; color: white; font-size: 12px; letter-spacing: -.06em; transform: skewX(22deg); }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #bbb; font-size: .78rem; }
+    .nav-links a:hover { color: white; }
+    .nav-cta { padding: 11px 17px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; color: white !important; }
+
+    .hero { min-height: 100svh; display: grid; align-items: end; padding: 150px 0 70px; overflow: hidden; background: radial-gradient(circle at 76% 20%, rgba(215,25,32,.25), transparent 32%), linear-gradient(135deg, #161616 0%, #080808 70%); }
+    .hero::before { content: ""; position: absolute; width: 50vw; height: 150vh; top: -20%; right: 1%; transform: rotate(22deg); border-left: 1px solid rgba(255,255,255,.12); border-right: 1px solid rgba(255,255,255,.07); background: linear-gradient(90deg, transparent, rgba(255,255,255,.025), transparent); }
+    .hero::after { content: ""; position: absolute; right: -5vw; bottom: 17%; width: min(720px, 65vw); height: 230px; background: linear-gradient(90deg, transparent, rgba(215,25,32,.86)); clip-path: polygon(17% 48%, 73% 4%, 91% 12%, 100% 53%, 83% 60%, 76% 88%, 25% 88%, 19% 66%, 0 60%); filter: drop-shadow(0 40px 70px rgba(215,25,32,.2)); opacity: .9; }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-topline { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; color: #aaa; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .hero .display { max-width: 1020px; }
+    .hero .display span { display: block; }
+    .hero .display .outline { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.45); }
+    .hero-foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; align-items: end; margin-top: 85px; }
+    .hero-stat { border-top: 1px solid rgba(255,255,255,.24); padding-top: 18px; }
+    .hero-stat strong { display: block; font: 700 clamp(2rem,4vw,4rem)/1 "Manrope"; letter-spacing: -.06em; }
+    .hero-stat span { display: block; margin-top: 9px; color: #999; font-size: .8rem; text-transform: uppercase; letter-spacing: .11em; }
+    .scroll-cue { justify-self: end; width: 58px; height: 58px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; animation: float 2s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(7px); } }
+
+    .intro-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 90px; }
+    .big-quote { margin: 0; font: 600 clamp(2.4rem,5vw,5.4rem)/1.05 "Manrope"; letter-spacing: -.055em; }
+    .big-quote em { color: var(--red); font-style: normal; }
+    .copy-columns { columns: 2; column-gap: 48px; margin-top: 60px; color: #555; line-height: 1.75; }
+    .copy-columns p { margin: 0 0 22px; break-inside: avoid; }
+
+    .signal-strip { position: relative; overflow: hidden; contain: layout paint; max-width: 100vw; height: 66px; background: var(--red); transform: rotate(-1.2deg) scale(1.02); }
+    .signal-track { position: absolute; top: 22px; left: 0; display: flex; width: max-content; gap: 42px; animation: ticker 24s linear infinite; font: 700 1rem "Manrope"; letter-spacing: .12em; text-transform: uppercase; }
+    .signal-track span::after { content: "/"; margin-left: 42px; opacity: .5; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .opportunity-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; }
+    .audience-cloud { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 42px; }
+    .audience-cloud span { padding: 13px 18px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: #ddd; transition: .3s ease; }
+    .audience-cloud span:hover { color: white; background: var(--red); border-color: var(--red); transform: translateY(-3px); }
+    .manifesto { padding: 42px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.015)); }
+    .manifesto p { margin: 0; font-size: clamp(1.35rem,2.6vw,2.4rem); line-height: 1.28; letter-spacing: -.035em; }
+
+    .strategy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 70px; background: rgba(0,0,0,.12); border: 1px solid rgba(0,0,0,.12); }
+    .strategy-card { min-height: 310px; padding: 35px; background: var(--warm); display: flex; flex-direction: column; justify-content: space-between; transition: .35s ease; }
+    .strategy-card:hover { background: white; transform: translateY(-8px); box-shadow: var(--shadow); z-index: 2; }
+    .strategy-card .num { color: var(--red); font-weight: 700; }
+    .strategy-card h3 { margin: 55px 0 12px; font: 700 1.8rem/1.05 "Manrope"; letter-spacing: -.04em; }
+    .strategy-card p { margin: 0; color: #666; line-height: 1.6; }
+
+    .mix-stage { margin-top: 70px; display: grid; grid-template-columns: 1.3fr .85fr .85fr; gap: 16px; }
+    .mix-card { position: relative; min-height: 440px; padding: 34px; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; background: #171717; border: 1px solid var(--line); }
+    .mix-card:first-child { background: var(--red); }
+    .mix-card::after { content: attr(data-count); position: absolute; right: -10px; bottom: -55px; font: 800 14rem/1 "Manrope"; letter-spacing: -.1em; color: rgba(255,255,255,.07); }
+    .mix-card h3 { max-width: 280px; margin: 0; font: 700 clamp(2rem,3vw,3.1rem)/.98 "Manrope"; letter-spacing: -.05em; }
+    .mix-card ul { position: relative; z-index: 2; margin: 0; padding: 0; list-style: none; color: #ddd; line-height: 1.85; }
+    .mix-card li::before { content: "+"; margin-right: 8px; color: var(--red-bright); }
+    .mix-card:first-child li::before { color: white; }
+
+    .platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 60px; }
+    .platform { padding: 50px; border-radius: var(--radius); color: white; overflow: hidden; position: relative; min-height: 450px; }
+    .platform.ig { background: radial-gradient(circle at 90% 10%, #f6a24b, transparent 28%), radial-gradient(circle at 10% 90%, #773bd4, transparent 35%), #d82772; }
+    .platform.tt { background: radial-gradient(circle at 90% 15%, rgba(38,245,238,.22), transparent 30%), radial-gradient(circle at 10% 90%, rgba(255,0,80,.3), transparent 34%), #070707; }
+    .platform-label { font: 800 clamp(2.7rem,5vw,5rem)/1 "Manrope"; letter-spacing: -.06em; }
+    .platform p { max-width: 490px; font-size: 1.1rem; line-height: 1.65; }
+    .format-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 38px; }
+    .format-list span { border: 1px solid rgba(255,255,255,.34); border-radius: 999px; padding: 9px 13px; font-size: .78rem; }
+
+    .ideas-head { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: end; }
+    .ideas-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 65px; }
+    .idea { grid-column: span 4; min-height: 190px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: .3s ease; }
+    .idea:nth-child(1), .idea:nth-child(6), .idea:nth-child(9) { grid-column: span 8; }
+    .idea:hover { border-color: var(--red); background: var(--red); transform: translateY(-5px); }
+    .idea small { color: #8e8e8e; text-transform: uppercase; letter-spacing: .12em; }
+    .idea strong { max-width: 590px; font: 600 clamp(1.25rem,2vw,2rem)/1.15 "Manrope"; letter-spacing: -.035em; }
+
+    .deliverable-flow { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 70px; }
+    .deliverable { position: relative; min-height: 250px; padding: 30px 28px; border-left: 1px solid rgba(0,0,0,.16); }
+    .deliverable:last-child { border-right: 1px solid rgba(0,0,0,.16); }
+    .deliverable b { display: block; color: var(--red); font: 700 3.5rem "Manrope"; letter-spacing: -.07em; }
+    .deliverable h3 { margin: 24px 0 10px; font: 700 1.25rem "Manrope"; }
+    .deliverable p { margin: 0; color: #666; line-height: 1.55; }
+
+    .intelligence { overflow: hidden; }
+    .intelligence::before { content: "DATA"; position: absolute; right: -4vw; top: 5%; font: 800 25vw/.8 "Manrope"; color: rgba(255,255,255,.025); letter-spacing: -.1em; }
+    .data-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; margin-top: 60px; }
+    .data-console { padding: 32px; border-radius: var(--radius); border: 1px solid var(--line); background: #111; box-shadow: 0 30px 100px rgba(0,0,0,.4); }
+    .console-top { display: flex; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); color: #888; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+    .meter { margin-top: 26px; }
+    .meter-head { display: flex; justify-content: space-between; font-size: .84rem; }
+    .meter-line { height: 7px; margin-top: 11px; border-radius: 9px; background: #292929; overflow: hidden; }
+    .meter-line span { display: block; height: 100%; width: var(--w); background: var(--red); border-radius: inherit; transform-origin: left; animation: grow 1.8s ease both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    .report-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 35px; }
+    .report-list span { padding: 15px; border: 1px solid var(--line); color: #bdbdbd; font-size: .85rem; }
+    .data-copy ul { columns: 2; padding: 0; margin: 38px 0 0; list-style: none; color: #bbb; line-height: 1.8; }
+    .data-copy li { break-inside: avoid; margin-bottom: 8px; }
+    .data-copy li::before { content: "•"; color: var(--red); margin-right: 9px; }
+
+    .timeline { position: relative; display: grid; grid-template-columns: repeat(4,1fr); margin-top: 70px; }
+    .timeline::before { content: ""; position: absolute; top: 23px; left: 0; right: 0; height: 1px; background: rgba(0,0,0,.2); }
+    .phase { position: relative; padding: 0 28px 0 0; }
+    .phase-dot { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: white; font-size: .78rem; position: relative; z-index: 2; }
+    .phase h3 { margin: 32px 0 10px; font: 700 1.35rem "Manrope"; }
+    .phase p { color: #666; line-height: 1.55; }
+
+    .investment-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; margin-top: 70px; }
+    .price-stack { border-top: 1px solid var(--line); }
+    .price-row { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; padding: 25px 0; border-bottom: 1px solid var(--line); }
+    .price-row span { color: #bdbdbd; }
+    .price-row strong { font: 600 1.35rem "Manrope"; }
+    .price-row.total { padding: 34px 0; }
+    .price-row.total span { color: white; font-size: 1.1rem; }
+    .price-row.total strong { color: var(--red-bright); font-size: clamp(2rem,4vw,4rem); letter-spacing: -.06em; }
+    .price-card { padding: 40px; border-radius: var(--radius); background: var(--red); align-self: start; }
+    .price-card .big { display: block; margin: 16px 0 6px; font: 800 clamp(4rem,8vw,7rem)/.9 "Manrope"; letter-spacing: -.08em; }
+    .price-card p { line-height: 1.65; color: rgba(255,255,255,.82); }
+    .notes { margin-top: 40px; color: #8e8e8e; font-size: .82rem; line-height: 1.6; }
+
+    .creator-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 48px; }
+    .filter { cursor: pointer; color: #666; background: transparent; border: 1px solid rgba(0,0,0,.18); border-radius: 999px; padding: 11px 17px; transition: .25s ease; }
+    .filter.active, .filter:hover { background: var(--ink); color: white; border-color: var(--ink); }
+    .creator-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 28px; }
+    .creator { min-height: 300px; padding: 28px; border: 1px solid rgba(0,0,0,.13); border-radius: 18px; display: flex; flex-direction: column; transition: .3s ease; background: rgba(255,255,255,.28); }
+    .creator:hover { transform: translateY(-5px); background: white; box-shadow: 0 20px 60px rgba(0,0,0,.1); }
+    .creator.hidden { display: none; }
+    .creator-type { color: var(--red); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; font-weight: 700; }
+    .creator h3 { margin: 16px 0 6px; font: 700 1.45rem "Manrope"; letter-spacing: -.035em; }
+    .creator a { color: #777; font-size: .78rem; }
+    .audience-split { display: flex; gap: 7px; margin: 26px 0 18px; }
+    .audience-split span { padding: 7px 9px; border-radius: 6px; background: #eeeae4; font-size: .72rem; }
+    .creator p { margin: auto 0 0; color: #5f5f5f; line-height: 1.55; font-size: .9rem; }
+
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-points { counter-reset: why; }
+    .why-point { counter-increment: why; padding: 27px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 52px 1fr; gap: 18px; }
+    .why-point::before { content: "0" counter(why); color: var(--red-bright); font-weight: 700; }
+    .why-point h3 { margin: 0 0 8px; font: 600 1.2rem "Manrope"; }
+    .why-point p { margin: 0; color: #999; line-height: 1.55; }
+
+    .about-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(0,0,0,.13); border: 1px solid rgba(0,0,0,.13); margin-top: 60px; }
+    .about-cell { padding: 50px; background: var(--warm); }
+    .about-cell.dark { background: var(--ink); color: white; }
+    .about-cell p { color: #666; line-height: 1.75; }
+    .about-cell.dark p { color: #aaa; }
+    .service-list { padding: 0; list-style: none; margin: 26px 0 0; }
+    .service-list li { padding: 13px 0; border-bottom: 1px solid currentColor; border-color: rgba(255,255,255,.12); }
+
+    .cta { min-height: 90svh; display: grid; place-items: center; text-align: center; overflow: hidden; }
+    .cta::before { content: ""; position: absolute; inset: 12% 8%; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; transform: rotate(-8deg); }
+    .cta .heading { max-width: 1000px; position: relative; }
+    .cta .heading span { color: var(--red-bright); }
+    .cta-actions { position: relative; display: flex; justify-content: center; gap: 12px; margin-top: 46px; }
+    .button { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); transition: .3s ease; }
+    .button.primary { background: var(--red); border-color: var(--red); }
+    .button:hover { transform: translateY(-3px); background: white; color: black; border-color: white; }
+    footer { padding: 35px 0; border-top: 1px solid var(--line); color: #777; font-size: .76rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero-foot, .intro-grid, .opportunity-grid, .ideas-head, .data-grid, .investment-grid, .why-grid { grid-template-columns: 1fr; }
+      .hero-foot { grid-template-columns: 1fr 1fr; }
+      .scroll-cue { display: none; }
+      .intro-grid, .opportunity-grid, .data-grid, .why-grid { gap: 45px; }
+      .mix-stage { grid-template-columns: 1fr; }
+      .mix-card { min-height: 360px; }
+      .strategy-grid, .creator-grid { grid-template-columns: 1fr 1fr; }
+      .platforms { grid-template-columns: 1fr; }
+      .deliverable-flow { grid-template-columns: 1fr 1fr; }
+      .timeline { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .timeline::before { display: none; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      .section { padding: 82px 0; }
+      .nav-inner { height: 66px; }
+      .hero { padding-top: 120px; }
+      .hero-topline { align-items: start; gap: 20px; }
+      .hero-topline span:last-child { text-align: right; }
+      .hero-foot { margin-top: 60px; }
+      .hero-stat strong { font-size: 2rem; }
+      .copy-columns { columns: 1; }
+      .strategy-grid, .creator-grid, .deliverable-flow, .timeline, .about-panel { grid-template-columns: 1fr; }
+      .ideas-grid { display: grid; grid-template-columns: 1fr; }
+      .idea, .idea:nth-child(1), .idea:nth-child(6), .idea:nth-child(9) { grid-column: auto; }
+      .platform { padding: 32px 25px; }
+      .data-copy ul { columns: 1; }
+      .report-list { grid-template-columns: 1fr; }
+      .price-row { align-items: end; }
+      .price-row.total { grid-template-columns: 1fr; }
+      .creator-grid { gap: 10px; }
+      .about-cell { padding: 32px 25px; }
+      .cta-actions { flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media print {
+      nav, .progress, .scroll-cue, .creator-controls { display: none !important; }
+      body { background: white; color: black; }
+      .section, .hero, .cta { min-height: 0; break-inside: avoid; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <nav id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="logo" aria-label="Avis proposal home"><span class="logo-mark"></span><span>× TRU BLAQ</span></a>
+      <div class="nav-links">
+        <a href="#strategy">Strategy</a><a href="#creators">Creators</a><a href="#investment">Investment</a><a href="#next" class="nav-cta">Start the journey ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-content">
+        <div class="hero-topline"><span>Creator Strategy & Execution Proposal</span><span>June — September 2026<br>Centurion, South Africa</span></div>
+        <h1 class="display"><span>The journey</span><span class="outline">starts here.</span></h1>
+        <div class="hero-foot">
+          <div class="hero-stat"><strong>400+</strong><span>Vehicles on site</span></div>
+          <div class="hero-stat"><strong>1</strong><span>Mobility destination</span></div>
+          <div class="scroll-cue" aria-hidden="true">↓</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="overview">
+      <div class="wrap">
+        <div class="intro-grid reveal">
+          <div><p class="eyebrow red">Campaign overview</p><p class="lead">Avis is launching South Africa’s biggest Avis Megastore in Centurion, bringing rental, vehicle sales and leasing into one destination.</p></div>
+          <blockquote class="big-quote">Not just a new store. A new <em>starting point</em> for how South Africa moves.</blockquote>
+        </div>
+        <div class="copy-columns reveal">
+          <p>With over 400 vehicles on site, the Centurion Megastore gives customers the ability to explore different mobility options in one place, whether they are looking to rent, buy, lease, upgrade, trade in or explore business mobility solutions.</p>
+          <p>The campaign line, <strong>“The Journey Starts Here,”</strong> creates a strong foundation for creator-led storytelling across practical, aspirational and lifestyle-driven consumer moments.</p>
+          <p>The campaign will run from <strong>June to September 2026</strong>, with content focused on building awareness, driving discovery and encouraging audiences to visit the Avis Centurion Megastore.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal-strip" aria-hidden="true"><div class="signal-track"><span>Rent</span><span>Buy</span><span>Lease</span><span>Upgrade</span><span>Trade in</span><span>Business mobility</span><span>Rent</span><span>Buy</span><span>Lease</span><span>Upgrade</span><span>Trade in</span><span>Business mobility</span></div></div>
+
+    <section class="section" id="opportunity">
+      <div class="wrap opportunity-grid">
+        <div class="reveal">
+          <p class="eyebrow red">The opportunity</p>
+          <h2 class="heading">One destination. Many life stages.</h2>
+          <div class="audience-cloud"><span>First-time buyers</span><span>Families</span><span>Young professionals</span><span>Car enthusiasts</span><span>Entrepreneurs</span><span>Business owners</span><span>Everyday drivers</span></div>
+        </div>
+        <div class="manifesto reveal">
+          <p>The Centurion Megastore naturally unlocks multiple storytelling angles. Our role is to make them feel <span class="red">informative, relatable, platform-native and commercially effective</span> across Instagram and TikTok.</p>
+          <div class="rule" style="margin:35px 0"></div>
+          <p style="font-size:1rem; color:#aaa; line-height:1.7">Success comes from selecting the right creator mix, structuring content for each platform, and maximising monthly budget through content volume and smart audience segmentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="strategy">
+      <div class="wrap">
+        <p class="eyebrow red reveal">Strategic approach</p>
+        <h2 class="heading reveal">Turn the Megastore into a creator-led discovery engine.</h2>
+        <p class="lead reveal">A varied creator mix covers credibility, relatability and entertainment while keeping one clear message: Centurion is the destination for rent, buy and lease options.</p>
+        <div class="strategy-grid reveal">
+          <article class="strategy-card"><span class="num">01 / Discover</span><div><h3>Show the scale</h3><p>Showroom discovery, 400+ vehicle variety and unexpected finds create the first reason to visit.</p></div></article>
+          <article class="strategy-card"><span class="num">02 / Decide</span><div><h3>Make choice useful</h3><p>Renting versus buying, leasing, family practicality and practical buying considerations build confidence.</p></div></article>
+          <article class="strategy-card"><span class="num">03 / Desire</span><div><h3>Make mobility human</h3><p>Test drives, car-shopping moments and business mobility turn product range into relatable South African stories.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mix">
+      <div class="wrap">
+        <p class="eyebrow red reveal">Recommended influencer mix</p>
+        <h2 class="heading reveal">4–6 distinct voices.<br>One monthly story.</h2>
+        <p class="lead reveal">A broader mix than the initial 2–3 creator brief gives Avis stronger reach, richer content variety and a better return on the awareness phase.</p>
+        <div class="mix-stage reveal">
+          <article class="mix-card" data-count="3"><div><p class="eyebrow">2–3 creators</p><h3>Automotive credibility</h3></div><ul><li>1 larger micro automotive creator</li><li>2 niche micro creators</li><li>Walkthroughs and test drives</li><li>Comparisons and technical insight</li><li>High-intent audience reach</li></ul></article>
+          <article class="mix-card" data-count="1"><div><p class="eyebrow red">1 creator</p><h3>Family & lifestyle relevance</h3></div><ul><li>Household decisions</li><li>Family practicality</li><li>Comfort and convenience</li><li>Broader consumer appeal</li></ul></article>
+          <article class="mix-card" data-count="1"><div><p class="eyebrow red">1 creator</p><h3>Comedy that travels</h3></div><ul><li>Reach and entertainment</li><li>Cultural relevance</li><li>Shareable short-form</li><li>High engagement</li></ul></article>
+        </div>
+        <p class="lead reveal" style="margin-top:45px">This structure reduces audience overlap across race, gender, age and content interests. Tru Blaq will provide demographic breakdowns so Avis can select a balanced monthly mix of 2–3 automotive, 1 family/lifestyle and 1 comedy creator.</p>
+      </div>
+    </section>
+
+    <section class="section section-light" id="platforms">
+      <div class="wrap">
+        <p class="eyebrow red reveal">Platform approach</p><h2 class="heading reveal">Native by design.<br>Consistent by strategy.</h2>
+        <div class="platforms reveal">
+          <article class="platform ig"><div class="platform-label">Instagram</div><p>Polished but natural storytelling, showroom visibility, aspirational visuals and conversion-focused discovery.</p><div class="format-list"><span>Reels</span><span>Stories</span><span>Carousels</span><span>Polls</span><span>Questions</span><span>Location tags</span><span>Recommendations</span></div></article>
+          <article class="platform tt"><div class="platform-label">TikTok</div><p>Creator personality, discovery, fast short-form storytelling, POV showroom visits, test drives, comparisons and skit-led content.</p><div class="format-list"><span>POV visits</span><span>Test drives</span><span>Comparisons</span><span>Skits</span><span>Trends</span><span>Launch awareness</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="creative">
+      <div class="wrap">
+        <div class="ideas-head"><div><p class="eyebrow red reveal">Creative direction</p><h2 class="heading reveal">Content people choose to watch.</h2></div><p class="lead reveal">Utility earns attention. Personality sustains it. Each idea creates a clear doorway into the Megastore experience.</p></div>
+        <div class="ideas-grid reveal">
+          <article class="idea"><small>Discovery / 01</small><strong>“Come with me to the Avis Centurion Megastore”</strong></article>
+          <article class="idea"><small>Scale / 02</small><strong>“What you can find at SA’s biggest Avis Megastore”</strong></article>
+          <article class="idea"><small>Choice / 03</small><strong>“Rent, buy or lease — which option makes sense?”</strong></article>
+          <article class="idea"><small>Family / 04</small><strong>“Family car shopping at Avis”</strong></article>
+          <article class="idea"><small>Surprise / 05</small><strong>“Cars I didn’t expect to find here”</strong></article>
+          <article class="idea"><small>Value / 06</small><strong>“What R350k can get you at Avis”</strong></article>
+          <article class="idea"><small>Proof / 07</small><strong>“400+ cars under one roof”</strong></article>
+          <article class="idea"><small>Education / 08</small><strong>“Buying vs leasing”</strong></article>
+          <article class="idea"><small>Experience / 09</small><strong>“Test driving my top picks”</strong></article>
+          <article class="idea"><small>Human / 10</small><strong>“Car shopping with my partner / family”</strong></article>
+          <article class="idea"><small>Business / 11</small><strong>“Business mobility without major capital outlay”</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="deliverables">
+      <div class="wrap"><p class="eyebrow red reveal">Deliverables per creator</p><h2 class="heading reveal">One collaboration.<br>Multiple value layers.</h2>
+        <div class="deliverable-flow reveal">
+          <article class="deliverable"><b>01</b><h3>Hero video</h3><p>A primary creator-led story designed to anchor the collaboration.</p></article>
+          <article class="deliverable"><b>2–3</b><h3>Support assets</h3><p>Instagram Stories or posts that deepen discovery and response.</p></article>
+          <article class="deliverable"><b>2×</b><h3>Native versions</h3><p>TikTok and Instagram Reel versions where applicable.</p></article>
+          <article class="deliverable"><b>+</b><h3>Campaign hygiene</h3><p>Location tagging, Avis tagging, disclosure, and agreed usage or whitelisting rights.</p></article>
+        </div>
+        <div class="strategy-grid reveal" style="margin-top:65px">
+          <article class="strategy-card"><span class="num">Primary value</span><div><h3>Organic influence</h3><p>Organic reach, creator credibility, platform-native storytelling, showroom awareness and audience engagement.</p></div></article>
+          <article class="strategy-card"><span class="num">Secondary value</span><div><h3>Paid performance</h3><p>Paid amplification, whitelisted ads, Meta retargeting and showroom-focused awareness campaigns.</p></div></article>
+          <article class="strategy-card"><span class="num">Compounding value</span><div><h3>A content engine</h3><p>A growing bank of proven creative that Avis can learn from, optimise and extend across the rollout.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intelligence" id="intelligence">
+      <div class="wrap"><p class="eyebrow red reveal">Reporting, analytics & campaign intelligence</p><h2 class="heading reveal">Creative instinct.<br>Measured rigorously.</h2>
+        <div class="data-grid">
+          <div class="data-console reveal"><div class="console-top"><span>Meltwater × Klear</span><span>Live intelligence</span></div>
+            <div class="meter"><div class="meter-head"><span>Audience authenticity</span><span>94%</span></div><div class="meter-line"><span style="--w:94%"></span></div></div>
+            <div class="meter"><div class="meter-head"><span>Creator fit signal</span><span>88%</span></div><div class="meter-line"><span style="--w:88%"></span></div></div>
+            <div class="meter"><div class="meter-head"><span>Content potential</span><span>91%</span></div><div class="meter-line"><span style="--w:91%"></span></div></div>
+            <div class="report-list"><span>Reach</span><span>Impressions</span><span>Engagement</span><span>Saves & shares</span><span>Story analytics</span><span>Audience demographics</span><span>Creator comparisons</span><span>Cross-platform tracking</span></div>
+          </div>
+          <div class="data-copy reveal"><h3 class="subheading">Data-informed from selection to optimisation.</h3><p class="lead">Tru Blaq uses industry-leading influencer marketing and reporting technology powered by Meltwater and Klear.</p>
+            <ul><li>Analyse creator demographics</li><li>Review audience authenticity</li><li>Evaluate engagement behaviour</li><li>Forecast campaign performance</li><li>Monitor live campaign delivery</li><li>Identify audience overlap</li><li>Estimate projected reach</li><li>Generate detailed reporting</li></ul>
+            <div class="rule" style="margin:38px 0"></div><p style="color:#aaa;line-height:1.7">Post-campaign reporting includes overall performance, creator-by-creator breakdowns, top-performing content, audience insights and strategic recommendations for future optimisation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="rollout">
+      <div class="wrap"><p class="eyebrow red reveal">Rollout strategy</p><h2 class="heading reveal">Four months.<br>One momentum curve.</h2>
+        <div class="timeline reveal">
+          <article class="phase"><div class="phase-dot">JUN</div><h3>Launch & discover</h3><p>Establish scale, location and the “rent, buy or lease” proposition through high-reach content.</p></article>
+          <article class="phase"><div class="phase-dot">JUL</div><h3>Educate & compare</h3><p>Build useful conversations around value, vehicle choice, ownership, rental and leasing.</p></article>
+          <article class="phase"><div class="phase-dot">AUG</div><h3>Relate & entertain</h3><p>Deepen lifestyle relevance through family stories, humour and culturally resonant moments.</p></article>
+          <article class="phase"><div class="phase-dot">SEP</div><h3>Optimise & convert</h3><p>Scale winning formats, retarget high-intent audiences and close with clear showroom action.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="investment">
+      <div class="wrap"><p class="eyebrow red reveal">Estimated monthly campaign investment</p><h2 class="heading reveal">Built to maximise<br>every rand of reach.</h2>
+        <div class="investment-grid">
+          <div class="price-stack reveal">
+            <div class="price-row"><span>2–3 Automotive / Car Review Creators</span><strong>R40,000</strong></div>
+            <div class="price-row"><span>1 Lifestyle / Family Creator</span><strong>R25,000</strong></div>
+            <div class="price-row"><span>1 Comedy / Entertainment Creator</span><strong>R15,000</strong></div>
+            <div class="price-row"><span>Agency Management Fee (15%)</span><strong>R15,000</strong></div>
+            <div class="price-row"><span>Analytics & Reporting Fee</span><strong>R5,000</strong></div>
+            <div class="price-row total"><span>Total Estimated Monthly Investment</span><strong>R100,000</strong></div>
+          </div>
+          <aside class="price-card reveal"><span class="eyebrow">Monthly target</span><span class="big">4–6</span><strong>creators per month</strong><p>Final creator count depends on selection, availability, deliverables, usage rights and whitelisting requirements.</p><div class="rule" style="margin:25px 0"></div><p>Influencer spend: <strong>R80,000</strong><br>Agency fees: <strong>R20,000</strong><br>All pricing excludes VAT.</p></aside>
+        </div>
+        <div class="notes reveal"><p><em>Final creator count and monthly allocation will depend on final influencer selection, creator availability, content deliverables, usage rights and Tru Blaq’s ability to negotiate rates based on existing creator relationships.</em></p><p><em>While the objective is to secure approximately five creators within the available monthly budget, some months may land closer to three or four creators depending on creator pricing and deliverable requirements.</em></p></div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="creators">
+      <div class="wrap"><p class="eyebrow red reveal">Creator analysis & audience overview</p><h2 class="heading reveal">A considered cast,<br>not a contact list.</h2><p class="lead reveal">Filter the recommended creator pool by role. Final analytics and audience overlap will be validated before selection.</p>
+        <div class="creator-controls reveal"><button class="filter active" data-filter="all">All creators</button><button class="filter" data-filter="automotive">Automotive</button><button class="filter" data-filter="lifestyle">Lifestyle / Family</button><button class="filter" data-filter="comedy">Comedy / Entertainment</button></div>
+        <div class="creator-grid" id="creatorGrid">
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>Juliet McGuire</h3><a href="https://www.instagram.com/juliet_mcguire" target="_blank" rel="noopener">@juliet_mcguire ↗</a><div class="audience-split"><span>55% M</span><span>45% F</span><span>28–44</span></div><p>Trusted automotive voice, strong review credibility, practical ownership conversations, family vehicle positioning.</p></article>
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>Reba Sem</h3><a href="https://www.instagram.com/rebasem" target="_blank" rel="noopener">@rebasem ↗</a><div class="audience-split"><span>65% M</span><span>35% F</span><span>21–34</span></div><p>Younger automotive audience, relatable content style, strong short-form engagement potential.</p></article>
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>The Car Scene</h3><a href="https://www.instagram.com/thecarscene_" target="_blank" rel="noopener">@thecarscene_ ↗</a><div class="audience-split"><span>75% M</span><span>25% F</span><span>22–38</span></div><p>Automotive enthusiast audience, comparison-driven content, technical credibility.</p></article>
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>RealMrHowMuch</h3><a href="https://www.instagram.com/realmrhowmuch" target="_blank" rel="noopener">@realmrhowmuch ↗</a><div class="audience-split"><span>60% M</span><span>40% F</span><span>24–40</span></div><p>Financially aware audience, practical decision-making content, aspirational but grounded positioning.</p></article>
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>Tebogo Moropa</h3><a href="https://www.instagram.com/tebogo_moropa" target="_blank" rel="noopener">@tebogo_moropa ↗</a><div class="audience-split"><span>65% M</span><span>35% F</span><span>21–34</span></div><p>Young professional audience, accessible automotive content, aspirational lifestyle crossover.</p></article>
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>Greg Dennis Reviews</h3><a href="https://www.instagram.com/gregdennisreviews" target="_blank" rel="noopener">@gregdennisreviews ↗</a><div class="audience-split"><span>70% M</span><span>30% F</span><span>25–40</span></div><p>Trusted automotive reviewer, technical breakdowns, showroom and comparison content.</p></article>
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>Miss Nyashanu</h3><a href="https://www.instagram.com/missnyashanu" target="_blank" rel="noopener">@missnyashanu ↗</a><div class="audience-split"><span>30% M</span><span>70% F</span><span>21–35</span></div><p>Lifestyle crossover appeal, aspirational mobility content, strong female engagement.</p></article>
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>Papi Mabele</h3><a href="https://www.instagram.com/papimabele" target="_blank" rel="noopener">@papimabele ↗</a><div class="audience-split"><span>68% M</span><span>32% F</span><span>20–34</span></div><p>Younger audience appeal, conversational creator style, relatable vehicle discovery content.</p></article>
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>Otsile JK</h3><a href="https://www.instagram.com/otsile_jk" target="_blank" rel="noopener">@otsile_jk ↗</a><div class="audience-split"><span>65% M</span><span>35% F</span><span>20–32</span></div><p>Fast-paced social-first content, strong TikTok/Reels adaptability, younger digital-native audience.</p></article>
+          <article class="creator reveal" data-type="automotive"><span class="creator-type">Automotive</span><h3>Javon ZA</h3><a href="https://www.instagram.com/javon_za" target="_blank" rel="noopener">@javon_za ↗</a><div class="audience-split"><span>60% M</span><span>40% F</span><span>18–30</span></div><p>Youth appeal, trend-aware audience, lifestyle and automotive crossover content.</p></article>
+          <article class="creator reveal" data-type="lifestyle"><span class="creator-type">Lifestyle / Family</span><h3>The Makhs</h3><a href="https://www.instagram.com/the_makhs" target="_blank" rel="noopener">@the_makhs ↗</a><div class="audience-split"><span>30% M</span><span>70% F</span><span>25–40</span></div><p>Family-focused storytelling, strong household appeal, polished lifestyle content.</p></article>
+          <article class="creator reveal" data-type="lifestyle"><span class="creator-type">Lifestyle / Family</span><h3>Life With Zee</h3><a href="https://www.instagram.com/life.with.zee_" target="_blank" rel="noopener">@life.with.zee_ ↗</a><div class="audience-split"><span>25% M</span><span>75% F</span><span>24–38</span></div><p>Relatable lifestyle storytelling, female-led audience, everyday mobility integration.</p></article>
+          <article class="creator reveal" data-type="lifestyle"><span class="creator-type">Lifestyle / Family</span><h3>Olerato and Family</h3><a href="https://www.instagram.com/oleratoandfamily" target="_blank" rel="noopener">@oleratoandfamily ↗</a><div class="audience-split"><span>28% M</span><span>72% F</span><span>25–42</span></div><p>Family relatability, practical household content, comfort and convenience storytelling.</p></article>
+          <article class="creator reveal" data-type="lifestyle"><span class="creator-type">Lifestyle / Family</span><h3>Jess Fit Mama</h3><a href="https://www.instagram.com/jess_fit_mama" target="_blank" rel="noopener">@jess_fit_mama ↗</a><div class="audience-split"><span>20% M</span><span>80% F</span><span>24–40</span></div><p>Lifestyle and wellness crossover, strong female audience engagement, family convenience positioning.</p></article>
+          <article class="creator reveal" data-type="lifestyle"><span class="creator-type">Lifestyle / Family</span><h3>Shaun Mahlangu</h3><a href="https://www.instagram.com/shaunmahlangu_za" target="_blank" rel="noopener">@shaunmahlangu_za ↗</a><div class="audience-split"><span>55% M</span><span>45% F</span><span>22–36</span></div><p>Broad audience appeal, relatable lifestyle integration, personality-driven engagement.</p></article>
+          <article class="creator reveal" data-type="lifestyle"><span class="creator-type">Lifestyle / Family</span><h3>Hlomani SA</h3><a href="https://www.instagram.com/hlomani.sa" target="_blank" rel="noopener">@hlomani.sa ↗</a><div class="audience-split"><span>40% M</span><span>60% F</span><span>20–34</span></div><p>Culturally relevant storytelling, strong youth engagement, entertainment crossover appeal.</p></article>
+          <article class="creator reveal" data-type="comedy"><span class="creator-type">Comedy / Entertainment</span><h3>Tee Pillay</h3><a href="https://www.instagram.com/teepillay" target="_blank" rel="noopener">@teepillay ↗</a><div class="audience-split"><span>45% M</span><span>55% F</span><span>18–34</span></div><p>Mainstream entertainment appeal, highly shareable humour, strong engagement behaviour.</p></article>
+          <article class="creator reveal" data-type="comedy"><span class="creator-type">Comedy / Entertainment</span><h3>Wizly Wii</h3><a href="https://www.instagram.com/wizly_wii" target="_blank" rel="noopener">@wizly_wii ↗</a><div class="audience-split"><span>60% M</span><span>40% F</span><span>18–30</span></div><p>Youth-focused comedy, strong TikTok/Reels performance, high-energy entertainment content.</p></article>
+          <article class="creator reveal" data-type="comedy"><span class="creator-type">Comedy / Entertainment</span><h3>Tyrone The First</h3><a href="https://www.instagram.com/tyronethefirst_" target="_blank" rel="noopener">@tyronethefirst_ ↗</a><div class="audience-split"><span>42% M</span><span>58% F</span><span>20–35</span></div><p>Relatable conversational humour, couple dynamics, lifestyle-driven storytelling.</p></article>
+          <article class="creator reveal" data-type="comedy"><span class="creator-type">Comedy / Entertainment</span><h3>Love From Lerato</h3><a href="https://www.instagram.com/lovefromlerato" target="_blank" rel="noopener">@lovefromlerato ↗</a><div class="audience-split"><span>35% M</span><span>65% F</span><span>23–38</span></div><p>Relationship-focused humour, highly relatable couple content, strong engagement behaviour.</p></article>
+          <article class="creator reveal" data-type="comedy"><span class="creator-type">Comedy / Entertainment</span><h3>Mel Die Storieverteller</h3><a href="https://www.instagram.com/mel_die_storieverteller" target="_blank" rel="noopener">@mel_die_storieverteller ↗</a><div class="audience-split"><span>45% M</span><span>55% F</span><span>22–40</span></div><p>Strong local relatability, conversational storytelling, culturally relevant humour.</p></article>
+          <article class="creator reveal" data-type="comedy"><span class="creator-type">Comedy / Entertainment</span><h3>Janey Waney</h3><a href="https://www.instagram.com/janeywaney30" target="_blank" rel="noopener">@janeywaney30 ↗</a><div class="audience-split"><span>35% M</span><span>65% F</span><span>20–36</span></div><p>Lifestyle comedy, relatable short-form content, strong social-first engagement.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap why-grid"><div class="reveal"><p class="eyebrow red">Why Tru Blaq</p><h2 class="heading">Automotive fluency meets creator intelligence.</h2><p class="lead">Experience with automotive clients, including Weelie, gives Tru Blaq a grounded view of audience behaviour, credible storytelling and content with strong paid-media potential.</p></div>
+        <div class="why-points reveal">
+          <article class="why-point"><div><h3>Category understanding</h3><p>Automotive audience behaviour, short-form formats and vehicle-led content that drives engagement.</p></div></article>
+          <article class="why-point"><div><h3>Broader mobility thinking</h3><p>Rental, leasing and ownership let one rollout serve multiple consumer journeys.</p></div></article>
+          <article class="why-point"><div><h3>Commercial creativity</h3><p>Creator storytelling built to feel credible organically and perform through amplification.</p></div></article>
+          <article class="why-point"><div><h3>End-to-end management</h3><p>Selection, negotiation, briefing, approvals, rollout, reporting and optimisation.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="about">
+      <div class="wrap"><p class="eyebrow red reveal">About the agency</p><h2 class="heading reveal">Tru Blaq builds influence<br>with intent.</h2>
+        <div class="about-panel reveal"><div class="about-cell"><h3 class="subheading">Creator strategy shaped around business outcomes.</h3><p>We combine cultural awareness, creator relationships, automotive experience and campaign intelligence to develop work that earns attention and creates measurable brand value.</p></div><div class="about-cell dark"><p class="eyebrow red">Campaign management</p><ul class="service-list"><li>Creator selection & demographic analysis</li><li>Rate negotiation & contracting</li><li>Creative briefing & approvals</li><li>Content delivery & paid usage coordination</li><li>Live monitoring & post-campaign reporting</li></ul></div></div>
+      </div>
+    </section>
+
+    <section class="section cta" id="next">
+      <div class="wrap reveal"><p class="eyebrow red" style="justify-content:center">Next steps</p><h2 class="heading">Let’s make Centurion the place where <span>the next journey begins.</span></h2><p class="lead" style="margin:30px auto 0">Following client review, Tru Blaq will confirm preferred creators, availability, rates, deliverables and analytics; structure the monthly rollout; oversee briefing and approvals; and manage campaign reporting.</p><div class="cta-actions"><a class="button primary" href="mailto:hello@trublaq.co.za?subject=Avis%20Centurion%20Megastore%20Proposal">Approve direction ↗</a><button class="button" onclick="window.print()">Save as PDF ↓</button></div></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>AVIS CENTURION MEGASTORE — CREATOR STRATEGY 2026</span><span>Presented by Tru Blaq · Confidential</span></div></footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const progress = document.getElementById('progress');
+    const updateScroll = () => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 30);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = `${max ? (y / max) * 100 : 0}%`;
+    };
+    addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: .08, rootMargin: '0px 0px -40px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        const selected = button.dataset.filter;
+        document.querySelectorAll('.creator').forEach(card => card.classList.toggle('hidden', selected !== 'all' && card.dataset.type !== selected));
+      });
+    });
+  </script>
+</body>
+</html>
